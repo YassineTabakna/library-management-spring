@@ -30,9 +30,14 @@ public class Livre {
     private int nombreDisponible;
     private String description;
 
-    @ManyToOne(optional = true) //Indique explicitement à JPA que ça peut être null
+    /*@ManyToOne(optional = true) //Indique explicitement à JPA que ça peut être null
     @JoinColumn(name = "id_emprunt", nullable = true) //Indique à Hibernate de créer la colonne SQL avec "NULL"
-    private Emprunt emprunt;
+    private Emprunt emprunt;*/
+
+    @OneToMany(mappedBy="livre",
+            cascade={CascadeType.MERGE , CascadeType.PERSIST} ,
+            fetch= FetchType.LAZY)
+    private List<Exemplaire> exemplaires = new ArrayList<>();
 
     @ManyToOne
     @JoinColumn(name = "id_auteur")

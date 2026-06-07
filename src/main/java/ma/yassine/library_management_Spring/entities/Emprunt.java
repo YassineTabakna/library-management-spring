@@ -40,5 +40,5 @@ public class Emprunt {
     @OneToMany(mappedBy="emprunt" ,
             cascade={CascadeType.MERGE , CascadeType.PERSIST} ,
             fetch= FetchType.LAZY)
-    private List<Livre> livres = new ArrayList<>();
+    private List<Exemplaire> exemplaires = new ArrayList<>();
 }
